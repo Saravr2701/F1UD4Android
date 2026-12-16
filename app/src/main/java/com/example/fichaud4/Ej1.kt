@@ -7,20 +7,18 @@ import android.provider.MediaStore
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.photopicker.PhotoPickerSelectionParams
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 
 class Ej1 : AppCompatActivity() {
     private var imageUri: Uri? = null
     private lateinit var imagePreview: ImageView
     private lateinit var txtUri: TextView
+
     private val launcherSeleccionarFoto = registerForActivityResult(
-        ActivityResultContracts.GetContent()
+        ActivityResultContracts.PickVisualMedia()
     ) { uri ->
         uri?.let {
             imagePreview.setImageURI(it)
@@ -41,13 +39,7 @@ class Ej1 : AppCompatActivity() {
         val btnTomarFoto = findViewById<Button>(R.id.btnCamara)
 
         btnGaleria.setOnClickListener {
-            launcherSeleccionarFoto.launch("image/*")
-        }
-
-        launcherTomarFoto = registerForActivityResult(
-            ActivityResultContracts.TakePicture()
-        ) { success ->
-            if (success) imagePreview.setImageURI(imageUri)
+            launcherSeleccionarFoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
 
         btnTomarFoto.setOnClickListener {
